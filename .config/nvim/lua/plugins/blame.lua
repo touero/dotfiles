@@ -2,7 +2,6 @@
 return {
   {
     "FabijanZulj/blame.nvim",
-    lazy = false,
     config = function()
       local formats = require("blame.formats.default_formats")
 
