@@ -45,7 +45,9 @@ vim.api.nvim_set_keymap("n", "<leader>au", "", {
   end,
 })
 
-vim.keymap.set("n", "<leader>q", function()
+-- <leader>q is LazyVim's quit/session prefix (<leader>qq, <leader>qs, <leader>ql, ...),
+-- so the custom smart-close lives on <leader>Q instead.
+vim.keymap.set("n", "<leader>Q", function()
   local buf = vim.api.nvim_get_current_buf()
   local wins = vim.fn.win_findbuf(buf)
 
