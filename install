@@ -21,24 +21,31 @@ cd "${BASEDIR}"
 #   - `./install tmux`   links .config/tmux to ~/.config/tmux
 #   - `./install .zshrc` links .zshrc to ~/.zshrc
 #   - `./install ideavimrc` (or `.ideavimrc`) links ideavimrc to ~/.ideavimrc
+#   - `./install .local/bin/mu` links a nested path into ~ at the same path
 # Dotbot options may follow the component name.
 COMPONENT=""
 if [ "$#" -gt 0 ] && [[ "$1" != -* ]]; then
   COMPONENT="$1"
   shift
+  RAW_COMPONENT="${COMPONENT}"
 
-  if [[ ! "${COMPONENT}" =~ ^[A-Za-z0-9._-]+$ ]]; then
-    echo "Unknown component: ${COMPONENT}" >&2
+  if [[ ! "${COMPONENT}" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+    echo "Unknown component: ${RAW_COMPONENT}" >&2
     exit 2
   fi
+
+  # A leading ./ is shorthand for a dotted path: ./local/bin/mu -> .local/bin/mu
+  COMPONENT="${COMPONENT/#.\//.}"
 
   CONFIG="$(mktemp "${TMPDIR:-/tmp}/dotfiles-component.XXXXXX")"
   trap 'rm -f "${CONFIG}"' EXIT
 
   if [ -d ".config/${COMPONENT}" ]; then
+    SOURCE=".config/${COMPONENT}"
+    TARGET="~/.config/${COMPONENT}"
     printf '%s\n' \
       '- link:' \
-      "    ~/.config/${COMPONENT}: .config/${COMPONENT}" > "${CONFIG}"
+      "    ${TARGET}: ${SOURCE}" >"${CONFIG}"
   elif [ -e "${COMPONENT}" ] || [ -e "${COMPONENT#.}" ]; then
     # Top-level file linked into ~; an undotted source (ideavimrc) gets a
     # dotted target, matching the platform configurations.
@@ -49,12 +56,21 @@ if [ "$#" -gt 0 ] && [[ "$1" != -* ]]; then
     elif [[ ! "${COMPONENT}" == .* ]]; then
       TARGET="~/.${COMPONENT}"
     fi
-    printf '%s\n' \
-      '- link:' \
-      "    ${TARGET}: ${SOURCE}" > "${CONFIG}"
+    if [[ "${COMPONENT}" == */* ]]; then
+      # Nested path: parent directories of the target may not exist yet.
+      printf '%s\n' \
+        '- link:' \
+        "    ${TARGET}:" \
+        "      path: ${SOURCE}" \
+        '      create: true' >"${CONFIG}"
+    else
+      printf '%s\n' \
+        '- link:' \
+        "    ${TARGET}: ${SOURCE}" >"${CONFIG}"
+    fi
   else
-    echo "Unknown component: ${COMPONENT}" >&2
-    echo "Expected .config/${COMPONENT} or a top-level ${COMPONENT} file" >&2
+    echo "Unknown component: ${RAW_COMPONENT}" >&2
+    echo "Expected .config/${RAW_COMPONENT} or an existing top-level/nested repo path" >&2
     rm -f "${CONFIG}"
     exit 2
   fi

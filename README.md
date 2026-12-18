@@ -32,6 +32,11 @@ sudo ./install [OPTIONS]
 ./install .zshrc
 ./install ideavimrc
 
+# Install one nested file into ~ at the same path:
+./install .local/bin/mu
+# A leading ./ is shorthand for a dotted path:
+./install ./local/bin/mu
+
 # Dotbot options can follow the component name:
 ./install tmux --dry-run
 ```
