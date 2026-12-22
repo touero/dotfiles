@@ -12,7 +12,7 @@ find_position = { fg = "#fe8019", bg = "reset", italic = true }
 marker_copied = { fg = "#8ec07c", bg = "#8ec07c" }
 marker_cut = { fg = "#d3869b", bg = "#d3869b" }
 marker_marked = { fg = "#83a598", bg = "#83a598" }
-marker_selected = { fg = "#fbf1c7", bg = "#fbf1c7" }
+marker_selected = { fg = "#ebdbb2", bg = "#ebdbb2" }
 
 # Tab
 tab_active = { fg = "#282828", bg = "#a89984" }
@@ -22,7 +22,7 @@ tab_width = 1
 # Count
 count_copied = { fg = "#282828", bg = "#8ec07c" }
 count_cut = { fg = "#282828", bg = "#d3869b" }
-count_selected = { fg = "#282828", bg = "#fbf1c7" }
+count_selected = { fg = "#282828", bg = "#ebdbb2" }
 
 # Border
 border_symbol = "│"
@@ -117,7 +117,7 @@ footer = { fg = "#3c3836", bg = "#a89984" }
 
 [notify]
 title_info = { fg = "#8ec07c" }
-title_warn = { fg = "#fbf1c7" }
+title_warn = { fg = "#ebdbb2" }
 title_error = { fg = "#d3869b" }
 
 # : }}}
