@@ -16,6 +16,23 @@ return {
     vim.g.mkdp_page_title = "「${name}」"
 
     vim.g.mkdp_theme = "dark"
+
+    -- listen on all interfaces so the browser on the SSH client can reach it
+    vim.g.mkdp_open_to_the_world = 1
+    vim.g.mkdp_port = "6254"
+
+    -- open with the client's default browser; in an SSH session this runs
+    -- xdg-open/open on the local machine, pointing at the server IP:6254
+    vim.g.mkdp_browserfunc = "g:MkdpOpenBrowser"
+    vim.cmd([[
+      function! g:MkdpOpenBrowser(url)
+        if has('macunix')
+          silent exec '!open ' . a:url
+        else
+          silent exec '!xdg-open ' . a:url
+        endif
+      endfunction
+    ]])
   end,
   ft = { "markdown" },
   config = function() end,
